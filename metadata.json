@@ -1,0 +1,6 @@
+{
+  "name": "ExamPrep AI",
+  "description": "Upload your syllabus PDF and generate study questions, detailed answers, and interactive MCQ quizzes using Gemini AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

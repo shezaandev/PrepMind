@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "UserSession": {
+      "title": "Study Session",
+      "description": "A saved study session generated from a syllabus",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "keyTopics": { "type": "array", "items": { "type": "string" } },
+        "qaPairs": { 
+          "type": "array", 
+          "items": { 
+            "type": "object",
+            "properties": {
+              "question": { "type": "string" },
+              "answer": { "type": "string" }
+            }
+          }
+        },
+        "quiz": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": { "type": "string" },
+              "options": { "type": "array", "items": { "type": "string" } },
+              "correctAnswer": { "type": "string" },
+              "explanation": { "type": "string" }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "summary", "keyTopics", "qaPairs", "quiz", "createdAt"]
+    }
+  },
+  "firestore": {
+    "sessions/{sessionId}": {
+      "schema": "UserSession",
+      "description": "Collection of study sessions saved by users"
+    }
+  }
+}
